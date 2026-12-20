@@ -1,5 +1,7 @@
 import numpy as np 
+
 from src.option_pricer.black_scholes import facteur_actualisation
+from src.option_pricer.validation import valider_parametres , valider_n, valider_type_option
 
 # Quantile de la loi N(0, 1) pour un intervalle de confiance à 95 %
 Z_95 = 1.96
@@ -31,6 +33,8 @@ def payoff(S_T, K , type_option):
     K : le strike de l'option 
     type_option : call ou put 
     """
+    valider_type_option(type_option)
+    
     if type_option=="call" :
         return np.maximum(S_T-K,0)
     elif type_option == "put":
@@ -58,15 +62,18 @@ def monte_carlo_simple(S0, K, r, sigma, T, type_option, n, seed=None):
         "erreur_standard" : erreur standard de cette estimation
         "ic_bas", "ic_haut" : bornes de l'intervalle de confiance à 95 %
     """
-    if n < 2:
-        raise ValueError("n doit être supérieur ou égal à 2")
+    valider_type_option(type_option)
+    valider_n(n, minimum=2)
+    valider_parametres(S0, K, r, sigma, T)
     
     z= generer_z(n , seed)
     S_T= prix_terminaux(S0, r, sigma, T, z)
     payoffs=payoff(S_T, K,type_option)
 
-    prix=np.mean(payoffs)*facteur_actualisation(r,T)
-    erreur_standard = np.std(payoffs, ddof=1) / np.sqrt(n) * facteur_actualisation(r,T)
+    df=facteur_actualisation(r,T)
+
+    prix=np.mean(payoffs)*df
+    erreur_standard = np.std(payoffs, ddof=1) / np.sqrt(n) * df
 
     return {
         "prix": prix,
@@ -101,8 +108,9 @@ def monte_carlo_antitetique(S0, K, r, sigma, T, type_option, n, seed=None):
             les n/2 moyennes de paires
         "ic_bas", "ic_haut" : bornes de l'intervalle de confiance à 95 %
     """
-    if n < 4 or n % 2 != 0:
-        raise ValueError("n doit être un entier pair supérieur ou égal à 4")
+    valider_type_option(type_option)
+    valider_n(n, minimum=4, paire=True)
+    valider_parametres(S0, K, r, sigma, T)
 
     n_paires = n // 2
     z = generer_z(n_paires, seed)
@@ -113,8 +121,11 @@ def monte_carlo_antitetique(S0, K, r, sigma, T, type_option, n, seed=None):
     a=payoff(S_T_1, K,type_option)
     b=payoff(S_T_2, K, type_option)
 
-    prix=np.mean((a+b)/2)*facteur_actualisation(r,T)
-    erreur_standard = np.std((a+b)/2,ddof=1) / np.sqrt(n_paires) * facteur_actualisation(r,T)
+    moyenne_paire=(a+b)/2
+    df=facteur_actualisation(r,T)
+
+    prix=np.mean(moyenne_paire)*df
+    erreur_standard = np.std(moyenne_paire,ddof=1) / np.sqrt(n_paires)*df
     return {
         "prix": prix,
         "erreur_standard": erreur_standard,
