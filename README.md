@@ -143,7 +143,52 @@ Option-Pricer/
 
 ## Notebook 
 
-Un notebook présentera : la convergence en $1/\sqrt{N}$, la comparaison simple / antithétique, et la vérification graphique de la parité call-put.
+## Notebook — Étude numérique
+
+Le notebook `notebooks/option_pricer_analysis.ipynb` propose une étude numérique des méthodes de valorisation implémentées dans le projet. Il s'appuie directement sur les fonctions du paquet `option_pricer` et utilise des graphiques et des comparaisons numériques pour illustrer trois propriétés.
+
+### 1. Convergence de Monte Carlo vers Black-Scholes
+
+On étudie la convergence du prix estimé d'un call vers le prix exact donné par la formule de Black-Scholes.
+
+- Faire varier le nombre de payoffs calculés, de 100 à 1 000 000.
+- Comparer les estimations obtenues par Monte Carlo simple et par variables antithétiques.
+- Représenter graphiquement les prix estimés en fonction du nombre de simulations.
+- Étudier l'écart absolu entre les estimations et le prix théorique.
+
+L'objectif est de vérifier expérimentalement la convergence de l'estimateur et de retrouver le comportement en \(1/\sqrt{n}\) de son erreur standard. Multiplier le nombre de simulations par 100 permet ainsi de diviser approximativement l'erreur standard par 10.
+
+### 2. Comparaison de la précision : Monte Carlo simple et variables antithétiques
+
+On compare les deux méthodes à nombre de payoffs calculés égal afin de mesurer l'intérêt de la réduction de variance.
+
+- Tracer l'évolution de l'erreur standard en fonction du nombre de payoffs, avec les deux axes en échelle logarithmique.
+- Comparer les rapports d'erreurs standards pour différentes tailles de simulation.
+- Calculer le gain en précision, défini comme le carré du rapport des erreurs standards.
+- Estimer la corrélation entre les deux payoffs d'une paire antithétique à partir de ce gain.
+
+Cette expérience met en évidence la réduction de variance apportée par les variables antithétiques. Dans les simulations réalisées, l'erreur standard est environ 1,4 fois plus faible qu'avec Monte Carlo simple, ce qui correspond à un gain en variance d'environ 2.
+
+### 3. Vérification numérique de la parité call-put
+
+On vérifie la relation fondamentale de valorisation des options européennes :
+
+\[
+C-P=S_0-Ke^{-rT}
+\]
+
+Pour cela, on fait varier le strike \(K\) sur un ensemble de 13 valeurs comprises entre 70 et 130.
+
+- Calculer la différence entre le prix du call et celui du put avec Black-Scholes.
+- Effectuer le même calcul avec la méthode Monte Carlo antithétique.
+- Comparer graphiquement les résultats à la relation théorique.
+- Représenter l'écart à la parité pour les deux méthodes.
+
+La formule de Black-Scholes vérifie exactement cette relation, à l'arrondi numérique près. Pour Monte Carlo, l'écart observé provient de l'erreur de simulation.
+
+L'utilisation de la même graine pour le call et le put permet de conserver les mêmes tirages aléatoires et de mieux isoler l'erreur liée à la simulation.
+
+**Conclusion.** Cette étude numérique permet de confronter les résultats théoriques aux simulations, de mesurer le gain apporté par les variables antithétiques et de vérifier une propriété fondamentale de valorisation des options.
 
 ## Hypothèses et limites
 
