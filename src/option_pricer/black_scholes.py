@@ -1,7 +1,7 @@
 import numpy as np
 from scipy.stats import norm
 
-from src.option_pricer.validation import valider_parametres
+from .validation import valider_parametres
 
 
 def facteur_actualisation(r, T):

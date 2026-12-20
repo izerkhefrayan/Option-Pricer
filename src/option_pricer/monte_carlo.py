@@ -1,7 +1,7 @@
 import numpy as np 
 
-from src.option_pricer.black_scholes import facteur_actualisation
-from src.option_pricer.validation import valider_parametres , valider_n, valider_type_option
+from .black_scholes import facteur_actualisation
+from .validation import valider_parametres , valider_n, valider_type_option
 
 # Quantile de la loi N(0, 1) pour un intervalle de confiance à 95 %
 Z_95 = 1.96
