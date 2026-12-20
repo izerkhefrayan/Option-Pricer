@@ -133,14 +133,17 @@ Option-Pricer/
 ├── tests/
 │   ├── test_black_scholes.py
 │   └── test_monte_carlo.py
-├── notebooks/             # (à venir)
+├── notebooks/             # la convergence en $1/\sqrt{N}$
+|                          # la comparaison simple / antithétique
+|                          # vérification graphique de la parité call-put
+|             
 ├── docs/                  # récapitulatif théorique (à ajouter)
 └── essaie.py              # petit script d'essai
 ```
 
-## Notebook (à venir)
+## Notebook 
 
-Un notebook présentera : la convergence en $1/\sqrt{N}$, la comparaison simple / antithétique, l'effet de $\sigma$, $K$ et $T$ sur la prime, et la vérification graphique de la parité call-put.
+Un notebook présentera : la convergence en $1/\sqrt{N}$, la comparaison simple / antithétique, et la vérification graphique de la parité call-put.
 
 ## Hypothèses et limites
 
