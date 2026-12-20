@@ -1,9 +1,0 @@
-numpy
-scipy
-
-[dev]
-pytest
-
-[notebook]
-matplotlib
-jupyter
