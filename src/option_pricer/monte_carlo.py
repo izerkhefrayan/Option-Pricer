@@ -34,7 +34,7 @@ def payoff(S_T, K , type_option):
     type_option : call ou put 
     """
     valider_type_option(type_option)
-    
+
     if type_option=="call" :
         return np.maximum(S_T-K,0)
     elif type_option == "put":
@@ -109,7 +109,7 @@ def monte_carlo_antitetique(S0, K, r, sigma, T, type_option, n, seed=None):
         "ic_bas", "ic_haut" : bornes de l'intervalle de confiance à 95 %
     """
     valider_type_option(type_option)
-    valider_n(n, minimum=4, paire=True)
+    valider_n(n, minimum=4, pair=True)
     valider_parametres(S0, K, r, sigma, T)
 
     n_paires = n // 2
