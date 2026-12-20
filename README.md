@@ -157,16 +157,6 @@ Un notebook présentera : la convergence en $1/\sqrt{N}$, la comparaison simple 
 - Estimation de $\sigma$ à partir de prix historiques.
 - Options américaines.
 
-## Références
-
-- F. Black, M. Scholes, *The Pricing of Options and Corporate Liabilities*, Journal of Political Economy, 1973.
-- J. Hull, *Options, Futures, and Other Derivatives*.
-- P. Glasserman, *Monte Carlo Methods in Financial Engineering*.
-
 ## Auteur
 
-Rayan Izerkhef — [LinkedIn](#) · [GitHub](https://github.com/izerkhefrayan)
-
-## Licence
-
-À définir (par exemple MIT).
+Rayan Izerkhef — [LinkedIn](https://www.linkedin.com/in/rayan-izerkhef-3291453b0/) · [GitHub](https://github.com/izerkhefrayan)
