@@ -148,6 +148,7 @@ Option-Pricer/
 Le notebook `notebooks/option_pricer_analysis.ipynb` propose une étude numérique des méthodes de valorisation implémentées dans le projet. Il s'appuie directement sur les fonctions du paquet `option_pricer` et utilise des graphiques et des comparaisons numériques pour illustrer trois propriétés.
 
 ### 1. Convergence de Monte Carlo vers Black-Scholes
+![Convergence des méthodes Monte Carlo](docs/images/convergence.png)
 
 On étudie la convergence du prix estimé d'un call vers le prix exact donné par la formule de Black-Scholes.
 
@@ -160,6 +161,8 @@ L'objectif est de vérifier expérimentalement la convergence de l'estimateur et
 
 ### 2. Comparaison de la précision : Monte Carlo simple et variables antithétiques
 
+![Comparaison des erreurs standards](docs/images/comparaison_erreurs.png)
+
 On compare les deux méthodes à nombre de payoffs calculés égal afin de mesurer l'intérêt de la réduction de variance.
 
 - Tracer l'évolution de l'erreur standard en fonction du nombre de payoffs, avec les deux axes en échelle logarithmique.
@@ -170,6 +173,8 @@ On compare les deux méthodes à nombre de payoffs calculés égal afin de mesur
 Cette expérience met en évidence la réduction de variance apportée par les variables antithétiques. Dans les simulations réalisées, l'erreur standard est environ 1,4 fois plus faible qu'avec Monte Carlo simple, ce qui correspond à un gain en variance d'environ 2.
 
 ### 3. Vérification numérique de la parité call-put
+
+![Vérification numérique de la parité call-put](docs/images/parite_call_put.png)
 
 On vérifie la relation fondamentale de valorisation des options européennes :
 
