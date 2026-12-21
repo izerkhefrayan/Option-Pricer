@@ -171,7 +171,7 @@ On compare les deux méthodes à nombre de payoffs calculés égal afin de mesur
 
 Cette expérience met en évidence la réduction de variance apportée par les variables antithétiques. Dans les simulations réalisées, l'erreur standard est environ 1,4 fois plus faible qu'avec Monte Carlo simple, ce qui correspond à un gain en variance d'environ 2.
 
-![Comparaison des erreurs standards](docs/images/comparaison_erreurs.png)
+![Comparaison des erreurs standards](docs/images/erreur_standard.png)
 
 ### 3. Vérification numérique de la parité call-put
 
@@ -194,7 +194,7 @@ L'utilisation de la même graine pour le call et le put permet de conserver les 
 
 **Conclusion.** Cette étude numérique permet de confronter les résultats théoriques aux simulations, de mesurer le gain apporté par les variables antithétiques et de vérifier une propriété fondamentale de valorisation des options.
 
-![Vérification numérique de la parité call-put](docs/images/parite_call_put.png)
+![Vérification numérique de la parité call-put](docs/images/parite.png)
 
 ## Hypothèses et limites
 
