@@ -33,7 +33,7 @@ Deux constats :
 - **Convergence en $1/\sqrt{N}$** : multiplier $N$ par 100 divise l'erreur standard par 10.
 - **Antithétiques** : à nombre de payoffs égal, l'erreur standard est environ 1,4 fois plus petite pour le call et 1,3 fois pour le put.
 
-<!-- TODO : ajouter ici le graphique de convergence (notebook) -->
+![Convergence Monte Carlo vers Black-Scholes](docs/images/convergence.png)
 
 ## Fonctionnalités
 
@@ -137,7 +137,7 @@ Option-Pricer/
 |                          # la comparaison simple / antithétique
 |                          # vérification graphique de la parité call-put
 |             
-├── docs/                  # récapitulatif théorique (à ajouter)
+├── docs/                  # récapitulatif théorique et graphiques produits par le notebook
 └── essaie.py              # petit script d'essai
 ```
 
@@ -148,7 +148,6 @@ Option-Pricer/
 Le notebook `notebooks/option_pricer_analysis.ipynb` propose une étude numérique des méthodes de valorisation implémentées dans le projet. Il s'appuie directement sur les fonctions du paquet `option_pricer` et utilise des graphiques et des comparaisons numériques pour illustrer trois propriétés.
 
 ### 1. Convergence de Monte Carlo vers Black-Scholes
-![Convergence des méthodes Monte Carlo](docs/images/convergence.png)
 
 On étudie la convergence du prix estimé d'un call vers le prix exact donné par la formule de Black-Scholes.
 
@@ -159,9 +158,9 @@ On étudie la convergence du prix estimé d'un call vers le prix exact donné pa
 
 L'objectif est de vérifier expérimentalement la convergence de l'estimateur et de retrouver le comportement en \(1/\sqrt{n}\) de son erreur standard. Multiplier le nombre de simulations par 100 permet ainsi de diviser approximativement l'erreur standard par 10.
 
-### 2. Comparaison de la précision : Monte Carlo simple et variables antithétiques
+![Convergence des méthodes Monte Carlo](docs/images/convergence.png)
 
-![Comparaison des erreurs standards](docs/images/comparaison_erreurs.png)
+### 2. Comparaison de la précision : Monte Carlo simple et variables antithétiques
 
 On compare les deux méthodes à nombre de payoffs calculés égal afin de mesurer l'intérêt de la réduction de variance.
 
@@ -172,9 +171,9 @@ On compare les deux méthodes à nombre de payoffs calculés égal afin de mesur
 
 Cette expérience met en évidence la réduction de variance apportée par les variables antithétiques. Dans les simulations réalisées, l'erreur standard est environ 1,4 fois plus faible qu'avec Monte Carlo simple, ce qui correspond à un gain en variance d'environ 2.
 
-### 3. Vérification numérique de la parité call-put
+![Comparaison des erreurs standards](docs/images/comparaison_erreurs.png)
 
-![Vérification numérique de la parité call-put](docs/images/parite_call_put.png)
+### 3. Vérification numérique de la parité call-put
 
 On vérifie la relation fondamentale de valorisation des options européennes :
 
@@ -194,6 +193,8 @@ La formule de Black-Scholes vérifie exactement cette relation, à l'arrondi num
 L'utilisation de la même graine pour le call et le put permet de conserver les mêmes tirages aléatoires et de mieux isoler l'erreur liée à la simulation.
 
 **Conclusion.** Cette étude numérique permet de confronter les résultats théoriques aux simulations, de mesurer le gain apporté par les variables antithétiques et de vérifier une propriété fondamentale de valorisation des options.
+
+![Vérification numérique de la parité call-put](docs/images/parite_call_put.png)
 
 ## Hypothèses et limites
 
