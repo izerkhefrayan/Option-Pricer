@@ -9,8 +9,8 @@ est aléatoire.
 import numpy as np
 import pytest
 
-from src.option_pricer.black_scholes import call_price, put_price
-from src.option_pricer.monte_carlo import (
+from option_pricer.black_scholes import call_price, put_price
+from option_pricer.monte_carlo import (
     generer_z,
     monte_carlo_antitetique,
     monte_carlo_simple,

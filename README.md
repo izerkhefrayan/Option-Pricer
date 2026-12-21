@@ -51,16 +51,21 @@ git clone https://github.com/izerkhefrayan/Option-Pricer.git
 cd Option-Pricer
 python -m venv .venv
 source .venv/bin/activate        # Windows : .venv\Scripts\activate
-pip install numpy scipy pytest
+pip install -e ".[dev,notebook]"
 ```
 
-Les modules s'importent depuis la racine du dépôt (`from src.option_pricer...`) : lance donc tes scripts et tes tests depuis cette racine.
+Python 3.10 ou plus est requis. L'installation en mode éditable (`-e`) rend le paquet importable partout sous le nom `option_pricer`, aussi bien dans tes scripts que dans les tests et le notebook. Les extras installent :
+
+- `dev` : `pytest`, pour lancer les tests ;
+- `notebook` : `matplotlib`, `pandas` et `jupyter`, pour le notebook.
+
+Pour utiliser uniquement le pricer, `pip install -e .` suffit (il n'installe que `numpy` et `scipy`).
 
 ## Utilisation
 
 ```python
-from src.option_pricer.black_scholes import call_price, put_price
-from src.option_pricer.monte_carlo import monte_carlo_simple, monte_carlo_antitetique
+from option_pricer.black_scholes import call_price, put_price
+from option_pricer.monte_carlo import monte_carlo_simple, monte_carlo_antitetique
 
 S0, K, r, sigma, T = 100, 100, 0.05, 0.2, 1
 
@@ -137,15 +142,20 @@ Option-Pricer/
 |                          # la comparaison simple / antithétique
 |                          # vérification graphique de la parité call-put
 |             
-├── docs/                  # récapitulatif théorique et graphiques produits par le notebook
-└── essaie.py              # petit script d'essai
+└── docs/                  # récapitulatif théorique et graphiques produits par le notebook
 ```
 
 ## Notebook 
 
 ## Notebook — Étude numérique
 
-Le notebook `notebooks/option_pricer_analysis.ipynb` propose une étude numérique des méthodes de valorisation implémentées dans le projet. Il s'appuie directement sur les fonctions du paquet `option_pricer` et utilise des graphiques et des comparaisons numériques pour illustrer trois propriétés.
+**Régénérer les graphiques.** Les trois images de `docs/images/` (`convergence.png`, `erreur_standard.png`, `parite.png`) sont enregistrées par le notebook lui-même. Pour les reproduire, depuis la racine du dépôt :
+
+```bash
+jupyter nbconvert --to notebook --execute notebooks/demo.ipynb --output-dir /tmp --output demo_execute.ipynb
+```
+
+Le notebook `notebooks/demo.ipynb` propose une étude numérique des méthodes de valorisation implémentées dans le projet. Il s'appuie directement sur les fonctions du paquet `option_pricer` et utilise des graphiques et des comparaisons numériques pour illustrer trois propriétés.
 
 ### 1. Convergence de Monte Carlo vers Black-Scholes
 

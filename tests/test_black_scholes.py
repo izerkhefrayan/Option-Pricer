@@ -3,7 +3,7 @@
 import numpy as np
 import pytest
 
-from src.option_pricer.black_scholes import (
+from option_pricer.black_scholes import (
     call_price,
     d1,
     d2,
